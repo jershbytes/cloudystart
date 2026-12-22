@@ -66,12 +66,12 @@ Before starting :checkered_flag:, you need to have [Git](https://git-scm.com) an
 ## :checkered_flag: Starting ##
 
 ```bash
-# Clone this project
-$ git clone https://github.com/JershBytes/cloudystart /opt/cloudystart
+# Install the script
+sudo curl -fsSL https://raw.githubusercontent.com/jershbytes/cloudystart/refs/heads/main/cloudystart.sh -o /usr/local/bin/cloudystart
+sudo chmod +x /usr/local/bin/cloudystart
+```
 
-# Link to **/usr/local/bin**
-$ ln -s /opt/cloudystart/cloudystart.sh /usr/local/bin/cloudystart
-
+```bash
 # Change the Variables mentioned in the Caution Tag, Then run the script
 $ cloudystart
 ```
