@@ -26,7 +26,7 @@ calculate_gateway() {
 
 # Set up Location Variables
 TMP=$(mktemp -d)
-LOG_FILE="/var/log/CloudyStart.txt"
+LOG_FILE="/var/log/cloudystart.log"
 IMAGE_DIR="$TMP" # Set to where you want the images to temporarily be downloaded.
 VM_STO="" # Set to the storage used for VMs
 
@@ -84,7 +84,7 @@ fi
 declare -A IMAGE_URLS
 IMAGE_URLS[1]="https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-GenericCloud-Base.latest.x86_64.qcow2"
 IMAGE_URLS[2]="https://repo.almalinux.org/almalinux/10/cloud/x86_64/images/AlmaLinux-10-GenericCloud-latest.x86_64.qcow2"
-IMAGE_URLS[3]="https://cofractal-ewr.mm.fcix.net/fedora/linux/releases/43/Cloud/x86_64/images/Fedora-Cloud-Base-Generic-43-1.6.x86_64.qcow2"
+IMAGE_URLS[3]="https://download.fedoraproject.org/pub/fedora/linux/releases/45/Server/x86_64/images/Fedora-Server-Guest-Generic-45-1.4.x86_64.qcow2"
 IMAGE_URLS[4]="https://cloud.centos.org/centos/10-stream/x86_64/images/CentOS-Stream-GenericCloud-10-latest.x86_64.qcow2"
 IMAGE_URLS[5]="https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.qcow2"
 IMAGE_URLS[6]="https://cloud-images.ubuntu.com/resolute/current/resolute-server-cloudimg-amd64.img"
@@ -99,10 +99,10 @@ download_distribution_image() {
 CHOICE=$(whiptail --title "CloudyStart" --menu "Select distribution:" 16 78 10 \
 "1" "Rocky 10" \
 "2" "Alma 10" \
-"3" "Fedora 43" \
-"4" "CentOS-Stream 9" \
+"3" "Fedora 45" \
+"4" "CentOS-Stream 10" \
 "5" "Debian 13" \
-"6" "Ubuntu 24.04" 3>&1 1>&2 2>&3)
+"6" "Ubuntu 26.04" 3>&1 1>&2 2>&3)
 handle_cancel
 
 # Check if the choice is valid
@@ -117,10 +117,10 @@ IMAGE_URL=""
 case $CHOICE in
     1) DISTRIBUTION="rocky 10";;
     2) DISTRIBUTION="alma 10";;
-    3) DISTRIBUTION="fedora 43";;
+    3) DISTRIBUTION="fedora 45";;
     4) DISTRIBUTION="centos stream";;
     5) DISTRIBUTION="debian 13";;
-    6) DISTRIBUTION="ubuntu 24.04";;
+    6) DISTRIBUTION="ubuntu 26.04";;
     *) whiptail --msgbox "Invalid choice" 8 39 --title "CloudyStart"; exit 1;;
 esac
 
